@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block mainbody %}
+
+    <div class="menu-container">
+        <form method = "POST" action = "/home">
+
+            Enter name to register for the leaderboard: <input type="text" name = "the_name" maxlength="20" required><br>
+
+            <input type = "submit" value = "Register me :>">
+        </form>
+    </div>
+
+{% endblock %}
