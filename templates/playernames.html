@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block mainbody %}
+
+<div id = grid class="menu-container" >
+<table >
+    <tr>
+        <th>Player Names</th>
+    </tr>
+
+    {% for player in table %}
+
+    <tr>
+        <td> <a href = "/playerboard/{{ player[0] }}">{{ player[0] }}</a> </td> 
+    </tr>
+    
+
+    {% endfor %}
+
+</table>
+</div>
+
+{% endblock %}

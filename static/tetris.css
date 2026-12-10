@@ -38,6 +38,15 @@ div.greybox {
     background-color: rgb(84, 82, 79);
 }
 
+
+html, body {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+    font-size:  20px;
+	}
+
+
 .menu-container 
 /* https://www.geeksforgeeks.org/css/how-to-center-a-table-with-css/ */
 {
@@ -52,16 +61,40 @@ div.greybox {
             align-items: center;
            
 			/* TO display the container box*/          
-          	height: 95vh;
-            width: 95vw;
-            border: 1px solid black;
+          	height: 100vh;
+            width: 100vw;
 
             background-color: rgb(48, 167, 44);
             font-size: 20px;
             color: purple;
 
 }
-	
+
+
+.button-container 
+/* https://www.geeksforgeeks.org/css/how-to-center-a-table-with-css/ */
+{
+          
+            /* Apply Flexbox*/
+            display: flex;
+                     	
+          /* Verticalyy center the Table*/
+            align-items: center;
+            justify-content: center;
+           
+			/* TO display the container box*/          
+            border: 2px solid black;
+
+            background-color: rgb(130, 13, 122);
+            font-size: 20px;
+            color: rgb(66, 219, 72);
+
+}
+
+.staringDiv
+{
+    background-color: rgb(48, 167, 44);
+}
 
 table {
     border: 3px solid rgb(107, 20, 104);;

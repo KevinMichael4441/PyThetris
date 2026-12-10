@@ -1,0 +1,11 @@
+Commands to the ROOT user:
+	create database c00313609;
+	grant all on c00313609.* to 'user'@'localhost' identified by 'password';
+	quit;
+	
+	
+Then login to 'user'@'localhost' identified by 'password'
+And enter the following commands:
+	use c00313609;
+	create table players (id INTEGER NOT NULL PRIMARY KEY AUTO_INCREMENT, handle varchar(20) NOT NULL UNIQUE);
+	create table scores (playerID INTEGER NOT NULL, score INTEGER NOT NULL);

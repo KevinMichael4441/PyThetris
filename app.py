@@ -285,24 +285,30 @@ def topten():
     )
 
 
-@app.get("/playerboard")
+@app.get("/playernames")
 def playerboard():
-    if "name" in session:
-        with UseDatabase(db_login) as db:
-            db.execute( "SELECT p.id, p.handle, s.score FROM players as p, scores as s WHERE p.id = s.playerID AND p.handle = %s ", (session["name"],))
-            results = db.fetchall()
+    with UseDatabase(db_login) as db:
+        db.execute( "SELECT handle FROM players")
+        results = db.fetchall()
     
-        return render_template( 
-            "playerboard.html",
-            table = results,
-        )
+    return render_template( 
+        "playernames.html",
+        table = results,
+    )
         
-    else:
         
-        return render_template( 
-            "playerboard.html",
-            table = (),
-        )
+
+@app.get("/playerboard/<name>")
+def changePlayerboard(name):
+   
+    with UseDatabase(db_login) as db:
+        db.execute( "SELECT p.id, p.handle, s.score FROM players as p, scores as s WHERE p.id = s.playerID AND p.handle = %s ", (name,))
+        results = db.fetchall()
+    
+    return render_template( 
+        "playerboard.html",
+        table = results,
+    )
 
 
 if __name__ == "__main__":
